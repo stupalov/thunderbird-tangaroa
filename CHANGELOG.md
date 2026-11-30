@@ -2,6 +2,12 @@
 
 User-facing changes, newest first.
 
+## 0.2.8
+
+- Thunderbird 160, 161 and 162 are supported: `strict_max_version` is now `162.*`. Thunderbird 160 and later refused to install 0.2.7 and earlier from a file. Thunderbird 162 is still in beta and is admitted ahead of its release.
+- The message header follows Postbox: the subject sits on the grey strip above a card that holds the From/To rows, the notification bar and the message body.
+- The remote content bar ("Thunderbird has blocked remote content") and other neutral notices are a quiet inset strip in the card instead of a yellow banner; the button reads as a text link. Junk and error bars keep their colours.
+
 ## 0.2.7
 
 - The message list header bar and the quick filter bar now use the theme's secondary background (`#E5E9F2` light, `#1A2838` dark) instead of Thunderbird's toolbar colour; in the light variant the header bar becomes lighter.

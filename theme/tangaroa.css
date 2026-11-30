@@ -54,6 +54,7 @@
   --tg-folder-name-size: 13px;
   --tg-message-header-size: 12px;
   --tg-message-subject-size: 18px;
+  --tg-card-inset: 12px;
   --tg-toolbar-label-size: 11px;
   --tg-folder-badge-radius: 4px;
   --tg-folder-badge-size: 11px;
@@ -297,20 +298,77 @@ unified-toolbar,
 }
 
 /* -------------------------------------------- message header and pane */
+/* Postbox layout: the subject sits on the grey strip, and the header rows,
+ * the notification bar and the message body form one card. They are three
+ * sibling boxes (#singleMessage, #mail-notification-top, #messagepane), so
+ * each paints its own slice of the card with the same inline margins. */
 #messageHeader {
   --recipient-avatar-size: 24px !important;
   background-color: var(--tg-bg-secondary) !important;
   color: var(--tg-font-primary) !important;
+  row-gap: 0 !important;
+  padding: 0 !important;
 }
 #messageHeader :is(.message-header-label, #dateLabel) { color: var(--tg-font-secondary) !important; }
 #messageHeader :is(.header-recipient, #expandedsubjectBox) { color: var(--tg-font-primary) !important; }
+#messageHeader > :is(#headerSenderToolbarContainer, .message-header-row, #extraHeadersArea) {
+  background-color: var(--tg-bg-primary) !important;
+  margin-inline: var(--tg-card-inset) !important;
+  padding: 3px 12px !important;
+}
+#messageHeader > #extraHeadersArea:empty { padding: 0 !important; }
+#messageHeader > #headerSenderToolbarContainer {
+  border-top: 1px solid var(--tg-divider-light) !important;
+  border-start-start-radius: 6px !important;
+  border-start-end-radius: 6px !important;
+  padding-top: 8px !important;
+}
+#messageHeader > #headerSubjectSecurityContainer {
+  order: -1;
+  background-color: transparent !important;
+  margin-inline: 0 !important;
+  padding: 10px calc(var(--tg-card-inset) + 2px) 8px !important;
+}
 #messagepanebox {
   background-color: var(--tg-bg-secondary) !important;
 }
 #messagepane {
-  margin: 8px 12px 18px 12px !important;
-  border-radius: 6px !important;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10) !important;
+  margin: 0 var(--tg-card-inset) 18px !important;
+  border-radius: 0 0 6px 6px !important;
+  box-shadow: 0 3px 4px -2px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* Notification bar (remote content, junk, read receipt): an inset strip
+ * inside the card, as Postbox's "Remote images are not displayed". */
+#mail-notification-top {
+  background-color: var(--tg-bg-primary) !important;
+  border: none !important;
+  margin-inline: var(--tg-card-inset) !important;
+  padding: 4px 12px 8px !important;
+}
+#mail-notification-top > .notificationbox-stack { background-color: transparent !important; }
+#mail-notification-top notification-message {
+  margin: 0 !important;
+  overflow: clip; /* hides the shadow the shadow-DOM container draws */
+}
+#mail-notification-top notification-message + notification-message { margin-top: 4px !important; }
+#mail-notification-top notification-message:is([value="remoteContent"], [type="info"]) {
+  --message-bar-background-color: var(--tg-bg-secondary) !important;
+  --message-bar-text-color: var(--tg-font-secondary) !important;
+  --message-bar-icon-size: 0px;
+  --button-background-color: transparent;
+  --button-border-color: transparent;
+}
+#mail-notification-top notification-message:is([value="remoteContent"], [type="info"]) .notification-button {
+  appearance: none !important;
+  background-color: transparent !important; /* keeps the chevron image */
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--tg-font-secondary) !important;
+  min-height: 0 !important;
+}
+#mail-notification-top notification-message:is([value="remoteContent"], [type="info"]) .notification-button:hover {
+  color: var(--tg-font-primary) !important;
 }
 
 /* --------------------------------------------------------- quick filter */

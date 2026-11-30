@@ -30,7 +30,7 @@ Thunderbird 158 with AccountPane in a test profile with fictional accounts (Wind
 2. In Thunderbird open **Add-ons and Themes**, click the gear button and choose **Install Add-on From File…**.
 3. Select the downloaded file and confirm the installation.
 
-The theme appears under **Themes** and is enabled. To switch back, choose another theme in the same place. Thunderbird 140 ESR, Betterbird 140 or Thunderbird 157–159 is required. Versions 141–156 fall inside the manifest range but were not tested. Each new Thunderbird release gets a theme update.
+The theme appears under **Themes** and is enabled. To switch back, choose another theme in the same place. Thunderbird 140 ESR, Betterbird 140 or Thunderbird 157–162 is required. Versions 141–156 fall inside the manifest range but were not tested. Each new Thunderbird release gets a theme update.
 
 ## Light and dark
 

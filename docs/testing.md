@@ -189,3 +189,17 @@ Element names were also compared with the comm-esr140 sources (`about3Pane.xhtml
 | Card sender on a focused selection | `#F9FAFC` / `#FFFFFF` | `#E5E9F2` / `#E3F5FF` |
 
 Not covered: a visible window, table view, Thunderbird 140 ESR and Betterbird at run time, hover states, checked quick filter buttons, Windows.
+
+## 0.2.8: Postbox message header, Thunderbird 160–162 (2026-11-30)
+
+macOS, Thunderbird 161.0, a disposable profile with Local Folders and one generated HTML message with a remote image and a Cc row. Thunderbird ran headless and was driven through Marionette, `extensions.strictCompatibility` at its default.
+
+- `tangaroa-0.2.8.xpi` (`strict_max_version` `162.*`) is reported compatible and becomes active on 161.0. 0.2.7 (`159.*`) cannot be installed on 161 from a file.
+- Element names in the 161.0 `omni.ja`: `#messageHeader` is a grid whose children are `#headerSenderToolbarContainer`, the `.message-header-row` rows (with `#headerSubjectSecurityContainer`) and `#extraHeadersArea`; `#singleMessage`, `#mail-notification-top` and `#messagepane` are siblings in `#messagepanebox`. The remote content bar is a `notification-message` with `value="remoteContent"` and `type="warning"`; its button is light DOM, its container and close button are in the shadow root.
+- Captured: the message in a tab and in the 3-pane preview; light and dark; with the remote content bar, without it, and with three bars stacked (remote content, junk, read receipt); a 700 px wide window where the subject wraps.
+- Result: the subject sits on the `#E5E9F2` / `#1A2838` strip; the header rows, the bar and the body form one card in `#F9FAFC` / `#16222F`; the remote content and read-receipt bars are `#E5E9F2` / `#1A2838` strips with secondary text; the junk bar stays yellow.
+- The user installed 0.2.8 in their working Thunderbird 161 on macOS and confirmed the header.
+
+Not reachable from a theme: the faint shadow and padding of the bar's shadow-DOM container (the shadow is clipped), the conversation view, and the message body.
+
+Not covered: Thunderbird 162 at run time, 140 ESR and Betterbird at run time, Windows, hover states.

@@ -52,3 +52,10 @@ test("stylesheet targets elements that exist in Thunderbird 140 ESR and 159", ()
     assert.ok(css.includes(present), present);
   }
 });
+test("message header is a Postbox card with a quiet remote content bar", () => {
+  const css = readStylesheet();
+  assert.match(css, /#messageHeader > #headerSubjectSecurityContainer\s*\{[^}]*order\s*:\s*-1/);
+  assert.match(css, /#mail-notification-top\s*\{[^}]*background-color\s*:\s*var\(--tg-bg-primary\)/);
+  assert.match(css, /notification-message:is\(\[value="remoteContent"\], \[type="info"\]\)\s*\{[^}]*--message-bar-background-color\s*:\s*var\(--tg-bg-secondary\)/);
+  assert.doesNotMatch(css, /\[type="(warning|critical|error)"\][^{]*\{[^}]*--message-bar-background-color/, "junk and error bars keep their colours");
+});
