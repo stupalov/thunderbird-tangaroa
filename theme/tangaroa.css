@@ -323,6 +323,17 @@ unified-toolbar,
   border-start-end-radius: 6px !important;
   padding-top: 8px !important;
 }
+/* Thunderbird shrink-wraps the subject and gives it overflow-y: auto; an
+ * emoji glyph overflows the line box by a pixel, so with classic scrollbars
+ * a scrollbar appears, takes width and wraps the last word. Fill the row,
+ * keep Thunderbird's 3-line clamp, and never scroll. */
+#messageHeader #expandedsubjectBox {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow-y: hidden !important;
+  line-height: 1.4 !important;
+  padding-block: 1px !important; /* room for emoji glyphs */
+}
 #messageHeader > #headerSubjectSecurityContainer {
   order: -1;
   background-color: transparent !important;

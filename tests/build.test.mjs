@@ -96,7 +96,7 @@ test("build rejects malformed or drifted manifests without emitting an archive",
   const variants = {
     json: () => "{",
     "extra-key": (m) => { m.permissions = ["tabs"]; return JSON.stringify(m); },
-    version: (m) => { m.version = "0.2.9"; return JSON.stringify(m); },
+    version: (m) => { m.version = "9.9.9"; return JSON.stringify(m); },
     id: (m) => { m.browser_specific_settings.gecko.id = "other@example.invalid"; return JSON.stringify(m); },
     stylesheet: (m) => { m.theme_experiment.stylesheet = "other.css"; return JSON.stringify(m); },
     "icon-path": (m) => { m.icons["32"] = "icons/other.png"; return JSON.stringify(m); },

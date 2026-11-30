@@ -203,3 +203,10 @@ macOS, Thunderbird 161.0, a disposable profile with Local Folders and one genera
 Not reachable from a theme: the faint shadow and padding of the bar's shadow-DOM container (the shadow is clipped), the conversation view, and the message body.
 
 Not covered: Thunderbird 162 at run time, 140 ESR and Betterbird at run time, Windows, hover states.
+
+### Subject wrap, fixed before the release
+
+Reported by the user on a first 0.2.8 build in their working Thunderbird 161 (macOS, scrollbars always shown): a short subject ending in an emoji wrapped in the middle of the window, with a scrollbar beside it.
+
+- Cause, measured headless on 161.0 with the label column shown: `#expandedsubjectBox` is a shrink-wrapped flex item (299 px of a 1327 px row) with `overflow-y: auto`, and the emoji overflows its line box by 1 px (scroll height 25, client height 24). With classic scrollbars a scrollbar appears, takes width and wraps the last word. The headless run uses overlay scrollbars, so the scrollbar itself was not reproduced.
+- Fix: the box fills the row (`flex: 1 1 auto`), `overflow-y: hidden`, `line-height: 1.4` and 1 px block padding. After it: the box is 1272 px wide, scroll height equals client height; a long subject in a 700 px window stops at three lines with an ellipsis.

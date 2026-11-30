@@ -59,3 +59,7 @@ test("message header is a Postbox card with a quiet remote content bar", () => {
   assert.match(css, /notification-message:is\(\[value="remoteContent"\], \[type="info"\]\)\s*\{[^}]*--message-bar-background-color\s*:\s*var\(--tg-bg-secondary\)/);
   assert.doesNotMatch(css, /\[type="(warning|critical|error)"\][^{]*\{[^}]*--message-bar-background-color/, "junk and error bars keep their colours");
 });
+test("message subject fills its row and never shows a scrollbar", () => {
+  const css = readStylesheet();
+  assert.match(css, /#messageHeader #expandedsubjectBox\s*\{[^}]*flex\s*:\s*1 1 auto[^}]*overflow-y\s*:\s*hidden/);
+});
