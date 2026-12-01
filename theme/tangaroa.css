@@ -334,6 +334,8 @@ unified-toolbar,
   line-height: 1.4 !important;
   padding-block: 1px !important; /* room for emoji glyphs */
 }
+/* The subject is the title on the grey strip; Postbox gives it no label. */
+#messageHeader #expandedsubjectLabel { display: none !important; }
 #messageHeader > #headerSubjectSecurityContainer {
   order: -1;
   background-color: transparent !important;
@@ -367,6 +369,9 @@ unified-toolbar,
   --message-bar-background-color: var(--tg-bg-secondary) !important;
   --message-bar-text-color: var(--tg-font-secondary) !important;
   --message-bar-icon-size: 0px;
+  /* One slim line, as Postbox: Thunderbird pads the text 16px top and bottom. */
+  --message-bar-container-min-height: 34px;
+  --message-bar-text-container-padding-block: 9px;
   --button-background-color: transparent;
   --button-border-color: transparent;
 }
@@ -377,6 +382,7 @@ unified-toolbar,
   box-shadow: none !important;
   color: var(--tg-font-secondary) !important;
   min-height: 0 !important;
+  margin-block: 0 !important;
 }
 #mail-notification-top notification-message:is([value="remoteContent"], [type="info"]) .notification-button:hover {
   color: var(--tg-font-primary) !important;

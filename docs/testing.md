@@ -190,6 +190,20 @@ Element names were also compared with the comm-esr140 sources (`about3Pane.xhtml
 
 Not covered: a visible window, table view, Thunderbird 140 ESR and Betterbird at run time, hover states, checked quick filter buttons, Windows.
 
+## 0.2.9: no Subject label, slim remote content bar (2026-12-01)
+
+macOS, Thunderbird 161.0, headless and driven through Marionette. The profile was set up like the user's: classic layout (`mail.pane_config.dynamic=0`), classic scrollbars (`ui.useOverlayScrollbars=0`), window 2000×1080, label column shown, with AccountPane, DisplayMailUserAgent and DKIM Verifier in the profile; DKIM Verifier stayed disabled there. The message is an HTML newsletter with a remote image and the subject "✈️ Chelsea–Liverpool maçını Londra'da izlemeye ve uçak bileti kazanmaya ne dersin? ⚽", shown in the 3-pane preview.
+
+- `#expandedsubjectLabel` has no box; the subject starts at the strip's inset.
+- The remote content bar: `notification-message` 48 → 34 px, `#mail-notification-top` 60 → 46 px; the Preferences button is 23 px with no block margin; the close button and the chevron stay.
+- A first build at 28 px was tried by the user in their working Thunderbird 161 and found unnaturally narrow; 34 px is the release value.
+- The subject stays on one line, `#expandedsubjectBox` fills the row (1637 of 1720 px), no scrollbar.
+- Without Tangaroa, with the default theme: Thunderbird's own header and yellow bar, as expected.
+
+The subject wrapping the user still saw on 0.2.8 was a stale stylesheet: their Thunderbird had been running since before the fixed 0.2.8 was installed over the first 0.2.8 build of the same version. Installing a build with the same version needs a restart.
+
+Not covered: a visible window, dark mode for the new bar height, Thunderbird 140 ESR, Windows and Linux.
+
 ## 0.2.8: Postbox message header, Thunderbird 160–162 (2026-11-30)
 
 macOS, Thunderbird 161.0, a disposable profile with Local Folders and one generated HTML message with a remote image and a Cc row. Thunderbird ran headless and was driven through Marionette, `extensions.strictCompatibility` at its default.

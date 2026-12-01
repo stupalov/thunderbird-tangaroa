@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const build = new URL("../scripts/build.py", import.meta.url);
-const OUT = "dist/tangaroa-0.2.8.xpi";
+const OUT = "dist/tangaroa-0.2.9.xpi";
 const FILES = ["LICENSE-Postbird", "icons/tangaroa-32.png", "icons/tangaroa-48.png",
   "icons/tangaroa-64.png", "manifest.json", "preview.png", "tangaroa.css"];
 
@@ -43,7 +43,7 @@ test("build packs only the seven allowlisted files and a valid manifest", () => 
     assert.equal(result.status, 0, result.stderr);
     const artifact = inspectArchive(f.root, "{'files':z.namelist(),'manifest':m}");
     assert.deepEqual(artifact.files, FILES);
-    assert.equal(artifact.manifest.version, "0.2.8");
+    assert.equal(artifact.manifest.version, "0.2.9");
     assert.equal(artifact.manifest.browser_specific_settings.gecko.id, "tangaroa@stupalov.github.io");
     assert.equal(artifact.manifest.theme_experiment.stylesheet, "tangaroa.css");
     const first = readFileSync(join(f.root, OUT));

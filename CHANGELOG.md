@@ -2,6 +2,11 @@
 
 User-facing changes, newest first.
 
+## 0.2.9
+
+- The message subject has no "Subject" label when Thunderbird shows the label column: it is the title on the grey strip, as in Postbox.
+- The remote content bar is one slim line (34 px instead of 48 px); its button no longer adds height. Junk and error bars are unchanged.
+
 ## 0.2.8
 
 - Thunderbird 160, 161 and 162 are supported: `strict_max_version` is now `162.*`. Thunderbird 160 and later refused to install 0.2.7 and earlier from a file. Thunderbird 162 is still in beta and is admitted ahead of its release.

@@ -63,3 +63,9 @@ test("message subject fills its row and never shows a scrollbar", () => {
   const css = readStylesheet();
   assert.match(css, /#messageHeader #expandedsubjectBox\s*\{[^}]*flex\s*:\s*1 1 auto[^}]*overflow-y\s*:\s*hidden/);
 });
+test("subject has no label and the quiet bar is one slim line", () => {
+  const css = readStylesheet();
+  assert.match(css, /#messageHeader #expandedsubjectLabel\s*\{\s*display\s*:\s*none/);
+  assert.match(css, /notification-message:is\(\[value="remoteContent"\], \[type="info"\]\)\s*\{[^}]*--message-bar-text-container-padding-block\s*:\s*9px/);
+  assert.match(css, /notification-message:is\(\[value="remoteContent"\], \[type="info"\]\)\s*\{[^}]*--message-bar-container-min-height\s*:\s*34px/);
+});
