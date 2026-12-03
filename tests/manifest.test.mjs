@@ -1,5 +1,5 @@
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { readManifest } from "./helpers.mjs";
 
@@ -39,9 +39,7 @@ test("icon files referenced by the manifest exist and are PNG", () => {
     assert.deepEqual([...bytes.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47]);
   }
 });
-test("theme/preview.png is a 680x92 PNG", () => {
-  const bytes = readFileSync(new URL("../theme/preview.png", import.meta.url));
-  assert.deepEqual([...bytes.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47]);
-  assert.equal(bytes.readUInt32BE(16), 680);
-  assert.equal(bytes.readUInt32BE(20), 92);
+test("theme/ has no preview.png, which the add-on catalogue flags as unused", () => {
+  // The add-on catalogue rejects packaged files nothing references.
+  assert.equal(existsSync(new URL("../theme/preview.png", import.meta.url)), false);
 });

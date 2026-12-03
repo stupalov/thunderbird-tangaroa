@@ -2,6 +2,10 @@
 
 User-facing changes, newest first.
 
+## Unreleased
+
+- The theme file no longer contains `preview.png`. The add-on catalogue's review flagged it as an unused file (nothing in `manifest.json` refers to it) and will reject the next version that still has it. Thunderbird read it for the theme's card in Add-ons and Themes; without it the card shows no custom preview when the theme is installed from a file.
+
 ## 0.2.9
 
 - The message subject has no "Subject" label when Thunderbird shows the label column: it is the title on the grey strip, as in Postbox.

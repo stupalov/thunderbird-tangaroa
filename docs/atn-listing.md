@@ -18,7 +18,6 @@ Copy-and-paste material for the addons.thunderbird.net developer hub. Keep the X
 | Contributions URL | https://liberapay.com/stupalov (shows a Contribute button on the listing; the field accepts only Liberapay, Open Collective, Patreon, PayPal, micropayment.de, donate.mozilla.org and give.thunderbird.net) |
 | Icon | `theme/icons/tangaroa-64.png` (also 48, 32) |
 | Screenshots | `docs/images/tangaroa-light.png`, `docs/images/tangaroa-dark.png` (test profile, fictional accounts) |
-| Preview | `theme/preview.png` is inside the XPI; ATN may also generate its own from the manifest colours |
 
 ## Summary (English, ≤ 250 characters)
 
@@ -58,7 +57,6 @@ Tangaroa воспроизводит в Thunderbird оформление почт
 
 - Static theme: `manifest.json` with `theme`, `dark_theme` and `theme_experiment`; no scripts, no permissions, no network access.
 - `theme_experiment.stylesheet` (`tangaroa.css`) styles the main window (`messenger.xhtml`, `about:3pane`, `about:message`) using Thunderbird's own CSS variables and plain DOM selectors; custom `tg_*` colour keys are mapped to `--tg-*` variables. The light/dark palettes come from Postbox theme exports (colour values only); no Postbox assets are included.
-- `preview.png` at the XPI root is the theme card preview.
 - Source: https://github.com/stupalov/thunderbird-tangaroa (tag v0.2.9); reproducible build via `scripts/build.py`, 23 tests via `node --test tests/*.test.mjs`; SHA-256 in the GitHub release notes.
 - `strict_min_version` is `140.0`; the theme was checked natively on Thunderbird 140 ESR and Betterbird 140. `strict_max_version` is `162.*`: the theme was checked on Thunderbird 161, and 162 (in beta) is admitted ahead of its release, as for AccountPane; the catalogue requires an explicit maximum for theme experiments.
 
