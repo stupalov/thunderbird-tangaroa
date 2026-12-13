@@ -2,8 +2,9 @@
 
 User-facing changes, newest first.
 
-## Unreleased
+## 0.2.10
 
+- Thunderbird 163 is supported: `strict_max_version` is now `163.*`. Thunderbird 163 is still in beta and is admitted ahead of its release: the elements the theme styles are unchanged from 162. No change to how the theme looks.
 - The theme file no longer contains `preview.png`. The add-on catalogue's review flagged it as an unused file (nothing in `manifest.json` refers to it) and will reject the next version that still has it. Thunderbird read it for the theme's card in Add-ons and Themes; without it the card shows no custom preview when the theme is installed from a file.
 
 ## 0.2.9

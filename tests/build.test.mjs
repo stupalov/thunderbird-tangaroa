@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const build = new URL("../scripts/build.py", import.meta.url);
-const OUT = "dist/tangaroa-0.2.9.xpi";
+const OUT = "dist/tangaroa-0.2.10.xpi";
 const FILES = ["LICENSE-Postbird", "icons/tangaroa-32.png", "icons/tangaroa-48.png",
   "icons/tangaroa-64.png", "manifest.json", "tangaroa.css"];
 
@@ -43,7 +43,7 @@ test("build packs only the six allowlisted files and a valid manifest", () => {
     assert.equal(result.status, 0, result.stderr);
     const artifact = inspectArchive(f.root, "{'files':z.namelist(),'manifest':m}");
     assert.deepEqual(artifact.files, FILES);
-    assert.equal(artifact.manifest.version, "0.2.9");
+    assert.equal(artifact.manifest.version, "0.2.10");
     assert.equal(artifact.manifest.browser_specific_settings.gecko.id, "tangaroa@stupalov.github.io");
     assert.equal(artifact.manifest.theme_experiment.stylesheet, "tangaroa.css");
     const first = readFileSync(join(f.root, OUT));
@@ -52,13 +52,13 @@ test("build packs only the six allowlisted files and a valid manifest", () => {
   } finally { f.dispose(); }
 });
 
-test("packaged compatibility is Gecko 140.0 to 162.*", () => {
+test("packaged compatibility is Gecko 140.0 to 163.*", () => {
   const f = fixture();
   try {
     assert.equal(f.run().status, 0);
     const gecko = inspectArchive(f.root, "m['browser_specific_settings']['gecko']");
     assert.equal(gecko.strict_min_version, "140.0");
-    assert.equal(gecko.strict_max_version, "162.*", "the add-on catalogue requires an explicit maximum for theme experiments");
+    assert.equal(gecko.strict_max_version, "163.*", "the add-on catalogue requires an explicit maximum for theme experiments");
     const file = join(f.root, "theme/manifest.json"), manifest = JSON.parse(readFileSync(file));
     for (const [key, value] of [["strict_min_version", "157.0.1"], ["strict_max_version", "*"]]) {
       const changed = structuredClone(manifest);

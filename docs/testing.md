@@ -190,6 +190,13 @@ Element names were also compared with the comm-esr140 sources (`about3Pane.xhtml
 
 Not covered: a visible window, table view, Thunderbird 140 ESR and Betterbird at run time, hover states, checked quick filter buttons, Windows.
 
+## 0.2.10: Thunderbird 163 (2026-12-13)
+
+Compatibility only: `strict_max_version` `162.*` → `163.*`. The stylesheet is byte-identical to 0.2.9; besides `preview.png` (removed at the catalogue reviewer's request), only the version and the maximum differ in the theme file.
+
+- Thunderbird 162.0 (release): 0.2.9 from the catalogue is installed and active in the maintainer's working profile on macOS; 0.2.10 carries the same stylesheet. 0.2.10 itself was not run.
+- Thunderbird 163.0b2 (beta), source only: `aboutMessage.xhtml`, `about3Pane.xhtml`, `messenger.xhtml` and the 37 files they include were fetched from `hg.mozilla.org` (`comm-release` `THUNDERBIRD_162_0_RELEASE`, `comm-beta` `THUNDERBIRD_163_0b2_RELEASE`). Every id the stylesheet uses (30) is defined in both. The only markup changes are in `messenger.xhtml` (the in-app notification and account hub templates replaced by `tb-banner`), the menu bar and the command set (the "download starred" item removed); none is styled by the theme. Thunderbird's own stylesheets and the classes the theme uses were not compared.
+
 ## 0.2.9: no Subject label, slim remote content bar (2026-12-01)
 
 macOS, Thunderbird 161.0, headless and driven through Marionette. The profile was set up like the user's: classic layout (`mail.pane_config.dynamic=0`), classic scrollbars (`ui.useOverlayScrollbars=0`), window 2000×1080, label column shown, with AccountPane, DisplayMailUserAgent and DKIM Verifier in the profile; DKIM Verifier stayed disabled there. The message is an HTML newsletter with a remote image and the subject "✈️ Chelsea–Liverpool maçını Londra'da izlemeye ve uçak bileti kazanmaya ne dersin? ⚽", shown in the 3-pane preview.
