@@ -190,6 +190,46 @@ Element names were also compared with the comm-esr140 sources (`about3Pane.xhtml
 
 Not covered: a visible window, table view, Thunderbird 140 ESR and Betterbird at run time, hover states, checked quick filter buttons, Windows.
 
+## 0.2.11: text on the wrong background (2026-12-30)
+
+Reported by a user: when a contact is edited, the labels and fields are white on white until the text is selected.
+
+macOS 27, Thunderbird 162.0 headless through Marionette, a disposable profile with one fictional contact that has every kind of field. `tangaroa-0.2.10.xpi` and `tangaroa-0.2.11.xpi` were measured side by side, light and dark through `ui.systemUsesDarkTheme`.
+
+- Cause: Thunderbird's `vcard.css` sets `vcard-edit { color: var(--sidebar-color) }` (`--sidebar-text-color` in 140 ESR), but the editor sits on the page background. The theme's `sidebar_text` is `#F9FAFC` for the navy sidebar. The rule is also in the 140 ESR, beta and trunk sources.
+- Found next to it: the books pane is navy, while its icons use `--layout-color-0` and its flat buttons the button text colour, both dark in the light variant.
+
+Contrast against the background:
+
+| Element | 0.2.10 light | 0.2.11 light | 0.2.10 dark | 0.2.11 dark |
+|---|---|---|---|---|
+| Contact editor labels | 1.04 | 21 | 16.96 | 17.72 |
+| Contact editor fields, lowest of 41 | 1.04 | 13.96 | 7.03 | 7.03 |
+| Address book icons, not selected | 1.5 | 13.38 | 13.98 | 13.38 |
+| Import button, also hovered | 1.27 | 13.38 | 12.72 | 13.38 |
+
+Left as they are: the accent-coloured "Add …" links and the New Contact and Save buttons, 2.3 to 2.4 in the light variant.
+
+The account settings use the same contact editor, but that page does not load the theme (no `lightweightthemes` attribute), so it is not affected.
+
+### Other windows
+
+About 30 windows and tabs were then opened with sample data (messages, contacts, an event, tasks, a filter, an offline chat account), and the contrast of their text and icons was measured, with the default theme for comparison. XUL trees hide their cell text from such a scan; their text colour was compared with the tree's background, and the task list was also looked at in captures. The same mismatch was found in four more places, in the light variant only:
+
+| Element | Before, light | 0.2.11 light | 0.2.11 dark |
+|---|---|---|---|
+| Task list, tasks that are not overdue, and checkboxes | 1.04 | 17.72 | 16.1 |
+| Mini-month (also in date pickers): month and year | 1.21 | 13.96 | 4.4 |
+| Mini-month: weekday names | 1.0 | 16.97 | 9.5 |
+| "Add Calendar…" and refresh in the calendar sidebar | 1.27 | 13.38 | 13.38 |
+| Button on the chat start screen | 1.21 | 13.96 | 7.03 |
+
+Left as they are: Thunderbird's own dimmed text (days of other months, week numbers, disabled items) and the unselected radio buttons of the task filter, which are faint on the navy sidebar; their labels are readable.
+
+Thunderbird versions on this date: 162.0 is the release and 163.0b4 the beta, so `strict_max_version` stays `163.*`. The mini-month and task view stylesheets on the beta and trunk branches are identical to 162.0.
+
+Not covered: a visible window, Windows, 140 ESR and 153 ESR at run time (the rules behind these fixes were compared in the 140 ESR source), an open chat conversation, some calendar and OpenPGP dialogs.
+
 ## 0.2.10: Thunderbird 163 (2026-12-13)
 
 Compatibility only: `strict_max_version` `162.*` → `163.*`. The stylesheet is byte-identical to 0.2.9; besides `preview.png` (removed at the catalogue reviewer's request), only the version and the maximum differ in the theme file.

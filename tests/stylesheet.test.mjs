@@ -69,3 +69,17 @@ test("subject has no label and the quiet bar is one slim line", () => {
   assert.match(css, /notification-message:is\(\[value="remoteContent"\], \[type="info"\]\)\s*\{[^}]*--message-bar-text-container-padding-block\s*:\s*9px/);
   assert.match(css, /notification-message:is\(\[value="remoteContent"\], \[type="info"\]\)\s*\{[^}]*--message-bar-container-min-height\s*:\s*34px/);
 });
+test("address book: the contact editor follows the page text, the navy books pane its own", () => {
+  const css = readStylesheet();
+  assert.match(css, /(?:^|\n)vcard-edit\s*\{\s*color\s*:\s*inherit\s*!important/, "the editor would take the light sidebar text on a white page");
+  assert.match(css, /#booksPane\s*\{[^}]*--ab-icons-color\s*:\s*currentColor\s*!important/);
+  assert.match(css, /#booksPane \.button-flat\s*\{\s*color\s*:\s*inherit\s*!important/);
+});
+test("calendar, tasks and chat: no sidebar text colour on light surfaces", () => {
+  const css = readStylesheet();
+  const block = css.match(/\ncalendar-minimonth, #calendar-task-tree\s*\{([^}]*)\}/)?.[1] ?? "";
+  // 140 ESR reads --sidebar-text-color where later versions read --sidebar-color.
+  for (const v of ["--sidebar-color", "--sidebar-text-color"]) assert.match(block, new RegExp(v + "\\s*:\\s*var\\(--layout-color-1\\)\\s*!important"), v);
+  assert.match(css, /#sideButtonsBottom \.button-flat\s*\{\s*color\s*:\s*inherit\s*!important/);
+  assert.match(css, /\.im-placeholder-button-box > button\s*\{\s*color\s*:\s*var\(--button-text-color\)\s*!important/);
+});

@@ -406,6 +406,28 @@ unified-toolbar,
   color: var(--tg-font-secondary) !important;
 }
 
+/* --------------------------------------------------------- address book */
+/* Thunderbird gives the contact editor the sidebar text colour, but the
+ * editor sits on the page background: near-white on white in the light
+ * variant. Follow the page text instead. */
+vcard-edit { color: inherit !important; }
+/* The books pane is navy in both variants, while its icons and flat buttons
+ * take the page's text colour, black in the light variant. */
+#booksPane { --ab-icons-color: currentColor !important; }
+#booksPane .button-flat { color: inherit !important; }
+
+/* --------------------------------------------- calendar, tasks and chat */
+/* The mini-month and the task list take the sidebar text colour but have
+ * the page's own background. 140 ESR reads --sidebar-text-color. */
+calendar-minimonth, #calendar-task-tree {
+  --sidebar-color: var(--layout-color-1) !important;
+  --sidebar-text-color: var(--layout-color-1) !important;
+}
+/* "Add Calendar" and refresh sit on the navy calendar sidebar. */
+#sideButtonsBottom .button-flat { color: inherit !important; }
+/* The chat start screen is navy, its button is not. */
+.im-placeholder-button-box > button { color: var(--button-text-color) !important; }
+
 /* -------------------------------------------------- menus (dark only) */
 /* Context and menu-bar menus ignore the theme's popup colours: toolkit
  * popup.css sets --panel-background-color: Menu on every non-arrow

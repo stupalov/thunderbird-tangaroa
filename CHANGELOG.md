@@ -2,6 +2,14 @@
 
 User-facing changes, newest first.
 
+## 0.2.11
+
+- Address book, light variant: the labels and fields are readable when you edit a contact. Thunderbird gives the contact editor the sidebar's text colour, which is near-white in this theme, on a white page.
+- Address book, light variant: the address book icons, the Import button and the buttons for a new address book and a new list are light on the navy pane instead of black.
+- Tasks, light variant: the task list is readable. Tasks that were not overdue were near-white on white, together with their checkboxes.
+- Calendar, light variant: the month, year, arrows and weekday names of the mini-month are visible, also in the date pickers of the event window; so are "Add Calendar…" and the refresh button at the bottom of the sidebar.
+- Chat, light variant: the button on the start screen ("Get started", "Show chat status") is readable.
+
 ## 0.2.10
 
 - Thunderbird 163 is supported: `strict_max_version` is now `163.*`. Thunderbird 163 is still in beta and is admitted ahead of its release: the elements the theme styles are unchanged from 162. No change to how the theme looks.
