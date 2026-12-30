@@ -190,6 +190,21 @@ Element names were also compared with the comm-esr140 sources (`about3Pane.xhtml
 
 Not covered: a visible window, table view, Thunderbird 140 ESR and Betterbird at run time, hover states, checked quick filter buttons, Windows.
 
+## 0.2.12: folder pane buttons (2026-12-30)
+
+The Get Messages and folder pane options buttons, and the buttons next to the folder mode names, are flat buttons with the page's text colour on the navy folder pane: black on navy in the light variant. They now inherit the pane's colour. 26 automated tests pass. `tangaroa-0.2.12.xpi`: SHA-256 `0e86ea9db0818bb7947621dd404525adea5218a436e99cd836668a5bc9b5cfeb`.
+
+macOS, Thunderbird 162.0, headless, disposable profiles:
+
+| Element | 0.2.11 light | 0.2.12 light | 0.2.11 dark | 0.2.12 dark |
+|---|---|---|---|---|
+| Get Messages, folder pane options | 1.27 | 13.38 | 12.72 | 13.38 |
+| Folder mode buttons (All, Unread and Favorite on) | 1.27 | 13.38 | 12.72 | 13.38 |
+
+The sweep of 0.2.11 missed this because its icon check did not work: it relied on `-moz-context-properties`, which `getComputedStyle` returns empty. It was corrected to take every element that shows an SVG image and repeated for 0.2.11, 0.2.12 and the default theme, about 760 icons in each variant. Between 0.2.11 and 0.2.12 only the two header buttons changed. The icons still below 2.2 are faint in the default theme as well (the stars, spam and read marks of unmarked messages, two calendar menu icons, the offline status in the chat accounts window).
+
+Not covered: a visible window, Windows, 140 ESR at run time (its source has the same buttons and classes).
+
 ## 0.2.11: text on the wrong background (2026-12-30)
 
 Reported by a user: when a contact is edited, the labels and fields are white on white until the text is selected.
@@ -214,7 +229,7 @@ The account settings use the same contact editor, but that page does not load th
 
 ### Other windows
 
-About 30 windows and tabs were then opened with sample data (messages, contacts, an event, tasks, a filter, an offline chat account), and the contrast of their text and icons was measured, with the default theme for comparison. XUL trees hide their cell text from such a scan; their text colour was compared with the tree's background, and the task list was also looked at in captures. The same mismatch was found in four more places, in the light variant only:
+About 30 windows and tabs were then opened with sample data (messages, contacts, an event, tasks, a filter, an offline chat account), and the contrast of their text was measured (the icon check of this run did not work, see 0.2.12), with the default theme for comparison. XUL trees hide their cell text from such a scan; their text colour was compared with the tree's background, and the task list was also looked at in captures. The same mismatch was found in four more places, in the light variant only:
 
 | Element | Before, light | 0.2.11 light | 0.2.11 dark |
 |---|---|---|---|

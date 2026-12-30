@@ -202,6 +202,9 @@ unified-toolbar,
   color: var(--tg-font-primary-sidebar) !important;
 }
 #folderTree, #folderPaneHeaderBar { background: var(--tg-bg-sidebar) !important; color: var(--tg-font-primary-sidebar) !important; }
+/* Get Messages, the options button and the folder modes' buttons would take
+ * the page's text colour, black on navy in the light variant. */
+#folderPaneHeaderBar .button-flat, #folderTree .mode-button { color: inherit !important; }
 /* Postbox-style scrollbar: translucent light thumb, no track. The sidebar
  * is navy in both variants, so the light colour scheme's pale track is
  * replaced; Gecko brightens the thumb on hover by itself. */

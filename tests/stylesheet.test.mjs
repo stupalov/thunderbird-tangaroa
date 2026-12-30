@@ -83,3 +83,7 @@ test("calendar, tasks and chat: no sidebar text colour on light surfaces", () =>
   assert.match(css, /#sideButtonsBottom \.button-flat\s*\{\s*color\s*:\s*inherit\s*!important/);
   assert.match(css, /\.im-placeholder-button-box > button\s*\{\s*color\s*:\s*var\(--button-text-color\)\s*!important/);
 });
+test("folder pane: the header and mode buttons take the navy pane's text colour", () => {
+  const css = readStylesheet();
+  assert.match(css, /#folderPaneHeaderBar \.button-flat, #folderTree \.mode-button\s*\{\s*color\s*:\s*inherit\s*!important/);
+});

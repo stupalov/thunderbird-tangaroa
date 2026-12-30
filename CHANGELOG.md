@@ -2,6 +2,10 @@
 
 User-facing changes, newest first.
 
+## 0.2.12
+
+- Folder pane, light variant: the Get Messages and folder pane options buttons above the folders are light on the navy pane instead of black. So are the buttons next to the names of the folder modes, shown when more than one mode is on.
+
 ## 0.2.11
 
 - Address book, light variant: the labels and fields are readable when you edit a contact. Thunderbird gives the contact editor the sidebar's text colour, which is near-white in this theme, on a white page.
